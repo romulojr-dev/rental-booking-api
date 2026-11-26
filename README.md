@@ -2,7 +2,7 @@
 
 > A production-style REST API for rental-property bookings, built with Spring Boot. Its main feature is **concurrency-safe booking**: two guests can't book the same dates, even when their requests hit the server at the same moment.
 
-<!-- CI badge (T104) -->
+[![CI](https://github.com/romulojr-dev/rental-booking-api/actions/workflows/ci.yml/badge.svg)](https://github.com/romulojr-dev/rental-booking-api/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2-brightgreen) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue)
 
 **Live API docs:** [link to Swagger UI] · **Demo credentials:** see [Try It](#-try-it)
