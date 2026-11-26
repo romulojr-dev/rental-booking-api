@@ -1,0 +1,36 @@
+# Configuration comes from environment variables (Render in production) or,
+# locally, from a .env file in the project root (copy .env.example).
+spring:
+  application:
+    name: rental-booking-api
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/rental}
+    username: ${DB_USERNAME:rental}
+    password: ${DB_PASSWORD:rental}
+  jpa:
+    hibernate:
+      # Flyway owns the schema; Hibernate only checks the entities match it.
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+server:
+  # Render sets PORT; 8080 locally.
+  port: ${PORT:8080}
