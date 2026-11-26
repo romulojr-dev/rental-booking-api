@@ -47,3 +47,29 @@ jobs:
             target/site/jacoco/
           if-no-files-found: ignore
           retention-days: 14
+
+  # Scorecard S6: the live deployment answers UP. Render deploys each push
+  # to main by itself (render.yaml), so this polls the live URL for up to
+  # 10 minutes: a Docker build plus a free-plan cold start. Set the
+  # repository variable LIVE_URL (Settings → Variables), e.g.
+  # https://rental-booking-api.onrender.com; without it the job is skipped.
+  deploy-health:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.LIVE_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Live /actuator/health is UP
+        env:
+          LIVE_URL: ${{ vars.LIVE_URL }}
+        run: |
+          for attempt in $(seq 1 40); do
+            body="$(curl -s --max-time 20 "$LIVE_URL/actuator/health" || true)"
+            if printf '%s' "$body" | grep -q '"status":"UP"'; then
+              echo "UP after $attempt attempt(s)"
+              exit 0
+            fi
+            echo "attempt $attempt: not UP yet"
+            sleep 15
+          done
+          echo "The live app did not report UP within 10 minutes."
+          exit 1
